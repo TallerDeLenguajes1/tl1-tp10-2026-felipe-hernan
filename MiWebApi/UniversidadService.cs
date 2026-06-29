@@ -8,7 +8,7 @@ public static class UniversidadServicio
     private static readonly HttpClient client = new HttpClient();
 
     // Obtiene una lista de tareas desde la API JSONPlaceholder.
-    public static async Task<List<Universidad>> ObtenerUniversidad()
+    public static async Task<List<Universidad>?> ObtenerUniversidad()
     {
         // Dirección de la API.
         var url = "http://universities.hipolabs.com/search?country=Argentina";
@@ -30,7 +30,7 @@ public static class UniversidadServicio
     }
 
 
-    // Muestra por consola las tareas según el estado solicitado.
+    // Muestra por consola las universidades según el estado solicitado.
     public static void mostrarUniversidades(List<Universidad> universidad)
     {
         foreach (var item in universidad)
@@ -42,13 +42,13 @@ public static class UniversidadServicio
             Console.WriteLine($"Pagina web  : {item.web_pages[0]}");
         }
     }
-    // Guarda una lista de tareas en un archivo JSON.
+    // Guarda una lista de universidades en un archivo JSON.
     public static void GuardaJSON(List<Universidad> universidades)
     {
         // Convierte la lista de tareas a formato JSON.
         string jsonString = JsonSerializer.Serialize(universidades);
 
-        // Escribe el JSON en el archivo tareas.json.
+        // Escribe el JSON en el archivo universidades.json.
         File.WriteAllText("universidades.json", jsonString);
     }
 }

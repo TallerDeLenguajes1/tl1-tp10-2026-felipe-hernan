@@ -8,7 +8,7 @@ public static class TareaServicio
     private static readonly HttpClient client = new HttpClient();
 
     // Obtiene una lista de tareas desde la API JSONPlaceholder.
-    public static async Task<List<Tarea>> ObtenerTareas()
+    public static async Task<List<Tarea>?> ObtenerTareas()
     {
         // Dirección de la API.
         var url = "https://jsonplaceholder.typicode.com/todos/";
